@@ -1,6 +1,7 @@
 // Copyright 2023 QMK
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+# include <stdio.h>
 # include QMK_KEYBOARD_H
 # include "layers.h"
 # include "print.h"
@@ -76,10 +77,33 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     )
 };
 
-// Show USB key reports when DB_TOGG is enabled
+#ifdef CONSOLE_ENABLE
+// Add keyboard uptime to the debug_keyboard output
+static int8_t timestamped_sendchar(uint8_t c) {
+    static bool line_start = true;
+
+    if (line_start && c != '\r' && c != '\n') {
+        char prefix[sizeof("[t=4294967295] ")];
+        snprintf(prefix, sizeof(prefix), "[t=%lu] ", (unsigned long)timer_read32());
+        // Bypass the print hook so the prefix is not timestamped recursively.
+        for (const char *p = prefix; *p; ++p) {
+            sendchar(*p);
+        }
+        line_start = false;
+    }
+
+    if (c == '\n') {
+        line_start = true;
+    }
+    return sendchar(c);
+}
+
+// Show timestamped USB key reports when DB_TOGG is enabled.
 void keyboard_post_init_user(void) {
+    print_set_sendchar(timestamped_sendchar);
     debug_keyboard = true;
 }
+#endif
 
 // const key_override_t shift_space_enter = ko_make_basic(MOD_MASK_SHIFT, RSFT_T(KC_SPC), KC_ENTER);
 const key_override_t shift_backspace_delete = ko_make_basic(MOD_MASK_SHIFT, KC_BSPC, KC_DEL);
