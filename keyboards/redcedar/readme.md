@@ -74,12 +74,24 @@ Once it's all assembled and the QMK firmware is already running on the processor
 
 ## Debugging
 
-First, you need to enable debugging in your QMK firmware build - [turn on debugging, configure what you want to show](https://github.com/qmk/qmk_firmware/blob/master/docs/faq_debug.md)
+### Monitoring your keystrokes to tune your keymap and timings:
 
-Then, using Windows, you can use this terminal program to view the debugging messages
+1. Use the TOGGLE_DEBUG combo (Q + A + Z together) to toggle debug logging on/off.
+    - Note that this is effectively a keystroke logger, so remember to toggle it off again when you're entering sensitive info.
+2. On Windows, download and extract [hid_listen](https://www.pjrc.com/teensy/hid_listen.html).
+   Put `hid_listen.exe` beside [qmk-console-decoder.ps1](./qmk-console-decoder.ps1) and open PowerShell in that folder.
+3. Start the listener and pipe its output through the decoder:
 
-https://www.pjrc.com/teensy/hid_listen.html
+   ```powershell
+   .\hid_listen.exe | .\qmk-console-decoder.ps1
+   ```
 
+The decoder output shows firmware uptime (`Uptime=h:mm:ss.sss`), keys, and modifiers, with releases in gray.
+It decodes six-key USB reports for a US layout with Caps Lock off. (red cedar has no caps key anyway)
+Tap the debug combo again to disable logging. 
+
+### General Debugging
+For more options, see [QMK debugging](https://docs.qmk.fm/faq_debug).
 
 ## Pulling Upstream QMK into your fork
 ```bash
