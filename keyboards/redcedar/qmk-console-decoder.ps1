@@ -11,6 +11,7 @@
 # Older logs without firmware timestamps show Uptime=-.
 # Input columns show numeric QMK keycodes and zero-based matrix locations.
 # Input time is the original event time; output time is when the report was logged.
+# Other timestamped firmware messages appear on separate cyan trace lines.
 [CmdletBinding()]
 param(
     [Parameter(ValueFromPipeline = $true)]
@@ -87,10 +88,12 @@ begin {
 
 process {
     $timestamp = 'Uptime=-'
+    $hasFirmwareTimestamp = $false
     if ($Line -match '^\[t=(?<Time>[0-9]+)\]\s+') {
         $firmwareTime = [uint32]::Parse($Matches.Time)
         $timestamp = Format-Uptime $firmwareTime
         $Line = $Line.Substring($Matches[0].Length)
+        $hasFirmwareTimestamp = $true
     } elseif ($Line -match '^\[t=') {
         throw "Malformed firmware timestamp: $Line"
     }
@@ -162,5 +165,12 @@ process {
         }
         $previousKeys = $keys
         $previousMods = $mods
+    } elseif ($hasFirmwareTimestamp -and -not [string]::IsNullOrWhiteSpace($Line)) {
+        $formatted = '{0,-21} {1,-6} {2}' -f $timestamp, 'trace', $Line
+        if ($useColor) {
+            "$([char]27)[36m$formatted$([char]27)[39m"
+        } else {
+            $formatted
+        }
     }
 }

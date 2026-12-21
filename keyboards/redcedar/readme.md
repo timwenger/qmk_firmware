@@ -88,6 +88,10 @@ Once it's all assembled and the QMK firmware is already running on the processor
 
 The decoder output shows firmware uptime (`Uptime=h:mm:ss.sss`), keys, and modifiers, with releases in gray.
 It decodes six-key USB reports for a US layout with Caps Lock off. (red cedar has no caps key anyway)
+
+`debug.action` is enabled in `keyboard.json`, generating `ACTION_DEBUG`. These include tap/hold, Chordal Hold, Flow Tap, and buffering messages. Other timestamped console messages also appear as `trace`. Trace timestamps indicate when messages were logged, not original physical event times.
+Tracing is verbose and can affect timing, so use for short diagnostic captures.
+
 Tap the debug combo again to disable logging. 
 
 ### General Debugging
