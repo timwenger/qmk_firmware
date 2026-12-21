@@ -288,6 +288,16 @@
                 "lto": {"type": "boolean"}
             }
         },
+        "debug": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "action": {
+                    "type": "boolean",
+                    "description": "Enable verbose action and tap/hold tracing when debug output is enabled."
+                }
+            }
+        },
         "diode_direction": {
             "type": "string",
             "enum": ["COL2ROW", "ROW2COL"]
