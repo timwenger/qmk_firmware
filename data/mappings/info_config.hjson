@@ -61,6 +61,7 @@
 
     // Combos
     "COMBO_TERM": {"info_key": "combo.term", "value_type": "int"},
+    "COMBO_TERM_PER_COMBO": {"info_key": "combo.term_per_combo", "value_type": "flag"},
     "COMBO_SHOULD_TRIGGER": {"info_key": "combo.should_trigger", "value_type": "flag"},
 
     // Debugging

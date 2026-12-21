@@ -319,7 +319,8 @@
             "properties": {
                 "count": {"$ref": "./definitions.jsonschema#/unsigned_int"},
                 "should_trigger": {"type": "boolean"},
-                "term": {"$ref": "./definitions.jsonschema#/unsigned_int"}
+                "term": {"$ref": "./definitions.jsonschema#/unsigned_int"},
+                "term_per_combo": {"type": "boolean"}
             }
         },
         "community_layouts": {
