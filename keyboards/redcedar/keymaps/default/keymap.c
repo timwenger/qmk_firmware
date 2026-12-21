@@ -134,7 +134,9 @@ const key_override_t *key_overrides[] = {
 // Hold and tap control                            //
 /////////////////////////////////////////////////////
 
-
+uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
+    return keycode == LT(R_PKY, KC_O) ? 250 : TAPPING_TERM;
+}
 
 // return true when you don't want chordal hold to interfere (and let permissive hold / hold on other key press do its thing).
 // return false when you want chordal hold to force the tap-hold key to be a tap (so you don't accidentally trigger chords / shortcuts)

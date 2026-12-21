@@ -127,7 +127,7 @@
     },
     "tapping": {
         "chordal_hold" : true,
-        "dynamic_tapping_term" : true,
+        "dynamic_tapping_term" : false,
         "flow_tap_term" : 150,
         "hold_on_other_key_press": false,
         "hold_on_other_key_press_per_key" : true,
@@ -135,7 +135,7 @@
         "permissive_hold_per_key" : false,
         "speculative_hold" : false,
         "term": 300,
-        "term_per_key" : false
+        "term_per_key" : true
     },
     "usb": {
         "device_version": "1.0.0",

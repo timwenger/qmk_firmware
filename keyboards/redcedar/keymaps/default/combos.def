@@ -25,10 +25,6 @@ COMB(QUOTES,             KC_QUOT,                       KC_U, KC_Y)
 COMB(SEMICOLON,          KC_SEMICOLON,                  KC_COMM, KC_DOT)
 COMB(ENTER,              KC_ENTER,                      RALT_T(KC_E), LT(R_RNG, KC_I))
 
-COMB(TAP_TERM_LONGER,    QK_DYNAMIC_TAPPING_TERM_UP,    KC_L, KC_U, KC_Y, KC_ESC)
-COMB(PRINT_TAP_TERM,     QK_DYNAMIC_TAPPING_TERM_PRINT, RCTL_T(KC_N), RALT_T(KC_E), LT(R_RNG, KC_I), LT(R_PKY, KC_O))
-COMB(TAP_TERM_SHORTER,   QK_DYNAMIC_TAPPING_TERM_DOWN,  KC_M, KC_COMM, KC_DOT, KC_QUES)
-
 // modifiers
 // ======================================================================
 
