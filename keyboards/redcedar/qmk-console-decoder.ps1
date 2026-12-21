@@ -1,4 +1,4 @@
-# Reads six-key keyboard_report lines from hid_listen via the pipeline.
+# Reads input events and six-key keyboard_report lines from hid_listen.
 # You can get HID listen from here: https://www.pjrc.com/teensy/hid_listen.html
 # Saved log: Get-Content .\keyboard.log | .\qmk-console-decoder.ps1
 # Live log: .\hid_listen.exe | .\qmk-console-decoder.ps1
@@ -9,6 +9,8 @@
 # Modifier names use L_/R_ prefixes and spaces; no modifiers shows none.
 # Firmware [t=...] prefixes display as Uptime=h:mm:ss.fff with total hours.
 # Older logs without firmware timestamps show Uptime=-.
+# Input columns show numeric QMK keycodes and zero-based matrix locations.
+# Input time is the original event time; output time is when the report was logged.
 [CmdletBinding()]
 param(
     [Parameter(ValueFromPipeline = $true)]
@@ -23,9 +25,19 @@ begin {
         -not [Console]::IsOutputRedirected -and
         $MyInvocation.PipelinePosition -eq $MyInvocation.PipelineLength
 
-    function Format-KeyEvent([string] $Key, [string] $Direction, [string] $Modifiers, [string] $Timestamp) {
-        $modsText = if ($Modifiers) { "(mods=$Modifiers)" } else { '' }
-        $formatted = '{0,-21} {1,-12} {2,-58} {3}' -f $Timestamp, $Key, $modsText, $Direction
+    function Format-Uptime([uint32] $Milliseconds) {
+        $uptime = [TimeSpan]::FromMilliseconds($Milliseconds)
+        'Uptime={0}:{1:00}:{2:00}.{3:000}' -f (
+            $uptime.Days * 24 + $uptime.Hours
+        ), $uptime.Minutes, $uptime.Seconds, $uptime.Milliseconds
+    }
+
+    function Format-KeyEvent(
+        [string] $Key, [string] $Direction, [string] $Modifiers, [string] $Timestamp,
+        [string] $Source = 'output', [string] $Location = ''
+    ) {
+        $details = if ($Source -eq 'input') { $Location } elseif ($Modifiers) { "(mods=$Modifiers)" } else { '' }
+        $formatted = '{0,-21} {1,-6} {2,-12} {3,-58} {4}' -f $Timestamp, $Source, $Key, $details, $Direction
         if ($useColor -and $Direction -eq 'up') {
             "$([char]27)[90m$formatted$([char]27)[39m"
         } else {
@@ -77,18 +89,24 @@ process {
     $timestamp = 'Uptime=-'
     if ($Line -match '^\[t=(?<Time>[0-9]+)\]\s+') {
         $firmwareTime = [uint32]::Parse($Matches.Time)
-        $uptime = [TimeSpan]::FromMilliseconds($firmwareTime)
-        $timestamp = 'Uptime={0}:{1:00}:{2:00}.{3:000}' -f (
-            $uptime.Days * 24 + $uptime.Hours
-        ), $uptime.Minutes, $uptime.Seconds, $uptime.Milliseconds
+        $timestamp = Format-Uptime $firmwareTime
         $Line = $Line.Substring($Matches[0].Length)
     } elseif ($Line -match '^\[t=') {
         throw "Malformed firmware timestamp: $Line"
     }
-    if ($Line -match '\bnkro_report:') {
+    if ($Line -match '^input:') {
+        if ($Line -notmatch '^input: (?<Time>[0-9]+) (?<Row>[0-9]+) (?<Col>[0-9]+) (?<Code>[0-9A-Fa-f]{4}) (?<Direction>[du])$') {
+            throw "Malformed input event: $Line"
+        }
+        $timestamp = Format-Uptime ([uint32]::Parse($Matches.Time))
+        $row = [byte]::Parse($Matches.Row)
+        $col = [byte]::Parse($Matches.Col)
+        $key = '0x{0:X4}' -f [Convert]::ToInt32($Matches.Code, 16)
+        $direction = if ($Matches.Direction -eq 'd') { 'down' } else { 'up' }
+        Format-KeyEvent $key $direction '' $timestamp 'input' "row=$row col=$col"
+    } elseif ($Line -match '\bnkro_report:') {
         throw 'NKRO reports are not supported. Disable NKRO to use this six-key report decoder.'
-    }
-    if ($Line -match '\bkeyboard_report:') {
+    } elseif ($Line -match '\bkeyboard_report:') {
         if ($Line -notmatch '\bkeyboard_report:\s*([0-9A-Fa-f]{2})\s*\|\s*([0-9A-Fa-f]{2}(?:\s+[0-9A-Fa-f]{2}){5})\s*$') {
             throw "Malformed keyboard report: $Line"
         }

@@ -98,7 +98,19 @@ static int8_t timestamped_sendchar(uint8_t c) {
     return sendchar(c);
 }
 
-// Show timestamped USB key reports when DB_TOGG is enabled.
+bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
+    if (debug_enable && IS_KEYEVENT(record->event)) {
+        const uint32_t now = timer_read32();
+        // Extend the event's 16-bit clock before combo/tap-hold buffering.
+        const uint32_t event_time = now - (uint16_t)((uint16_t)now - record->event.time);
+        dprintf("input: %lu %u %u %04X %c\n", (unsigned long)event_time,
+                record->event.key.row, record->event.key.col, keycode,
+                record->event.pressed ? 'd' : 'u');
+    }
+    return true;
+}
+
+// Show timestamped input events and USB key reports when DB_TOGG is enabled.
 void keyboard_post_init_user(void) {
     print_set_sendchar(timestamped_sendchar);
     debug_keyboard = true;
