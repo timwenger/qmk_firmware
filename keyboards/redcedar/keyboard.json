@@ -12,7 +12,8 @@
     },
     "combo": {
         "should_trigger": true,
-        "term": 40
+        "term": 40,
+        "term_per_combo": true
     },
     "features": {
         "bootmagic": true,

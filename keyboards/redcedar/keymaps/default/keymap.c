@@ -174,9 +174,22 @@ bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
            keycode == RCTL_T(KC_F4); // for fast access to ctrl + navigation
 }
 
+uint16_t get_combo_term(uint16_t combo_index, combo_t *combo) {
+    switch (combo_index) {
+        case TAB:
+        case ENTER:
+            return 20;
+        case QUOTES:
+            return 30;
+        default:
+            return COMBO_TERM;
+    }
+}
+
 bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode, keyrecord_t *record) {
-  // Enable the apostrophe and backtick combos during regular typing.
-    if (combo_index == QUOTES ||
+  // Enable Enter, apostrophe, and backtick combos during regular typing.
+    if (combo_index == ENTER ||
+        combo_index == QUOTES ||
         combo_index == BACK_TICK) {
         return true;
     }
