@@ -15,6 +15,9 @@
         "term": 40,
         "term_per_combo": true
     },
+    "oneshot": {
+        "tap_toggle": 2
+    },
     "features": {
         "bootmagic": true,
         "combo": true,
@@ -133,6 +136,7 @@
         "hold_on_other_key_press_per_key" : true,
         "permissive_hold" : true,
         "permissive_hold_per_key" : false,
+        "quick_tap_term_per_key": true,
         "speculative_hold" : false,
         "term": 300,
         "term_per_key" : true

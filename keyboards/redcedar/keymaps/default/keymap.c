@@ -27,18 +27,18 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * |------+------+------+------+------+------|                             |------+------+------+------+------+------|
      * | pause|   z  |   x  |   c  |   v  |   b  |                             |   k  |   m  |   ,  |   .  |   ?  |vol dn|
      * +------+------+------+------+------+------+                             +------+------+------+------+------+------+
-     *               |  alt | TAB  |  bpc |                                           |sh/spc|  N/A |  N/A |
+     *               |  N/A | nums |  bpc |                                           |sh/spc|bslsh |fslsh |
      *               +------+-------------+------+                             +------+------+------+------+
-     *                             | Lock |prtScn|                             | Mute | calc |
+     *                             | Lock | nums |                             |prtScn| calc |
      *                             +------+------+                             +------+------+
 
      */
     [HOME] = LAYOUT(
         KC_AUDIO_MUTE,  KC_Q,           KC_W,               KC_F,            KC_P,              KC_G,             KC_J,      KC_L,            KC_U,           KC_Y,            KC_ESC,          KC_AUDIO_VOL_UP,
-        OSM(MOD_LSFT), LT(L_PKY, KC_A), LGUI_T(KC_R),       LALT_T(KC_S),    LCTL_T(KC_T),      KC_D,             KC_H,      RCTL_T(KC_N),    RALT_T(KC_E),   LT(R_RNG, KC_I), LT(R_PKY, KC_O), OSM(MOD_RSFT),
+        OSM(MOD_LSFT), KC_A,            LGUI_T(KC_R),       LALT_T(KC_S),    LCTL_T(KC_T),      KC_D,             KC_H,      RCTL_T(KC_N),    RALT_T(KC_E),   RGUI_T(KC_I),    LT(R_PKY, KC_O), OSM(MOD_RSFT),
         KC_MPLY,      LT(L_LPKY, KC_Z), KC_X,               KC_C,            KC_V,              KC_B,             KC_K,      KC_M,            KC_COMM,        KC_DOT,          KC_QUES,         KC_AUDIO_VOL_DOWN,
-                                        KC_LALT,            KC_TAB,          KC_BSPC,                                        KC_SPC,          KC_NO,          KC_NO,
-                                                                             LWIN(KC_L),        LWIN(LSFT(KC_S)), RWIN(KC_F20),KC_CALC /*Win + F20 for general shortcut (ie, open teams)*/
+                                        KC_NO,              OSL(L_PKY),      KC_BSPC,                                        KC_SPC,          KC_BACKSLASH,   KC_SLASH,
+                                                                             LWIN(KC_L),        OSL(L_PKY),      LWIN(LSFT(KC_S)), KC_CALC
     ),
     [LH] = LAYOUT( /*pressing any key on the right side toggles this left-hand only layer off again.*/
         KC_TRNS,        KC_PAST,        KC_7,               KC_8,            KC_9,              KC_PPLS,          TG(LH),    TG(LH),          TG(LH),         TG(LH),          TG(LH),          TG(LH),
@@ -49,30 +49,30 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
     [R_PKY] = LAYOUT(
         KC_TRNS,        KC_NO,          QK_MOUSE_BUTTON_2,  KC_UP,           QK_MOUSE_BUTTON_1, KC_NO,            KC_F12,    KC_F7,            KC_F8,         KC_F9,           KC_NO,           KC_TRNS,
-        KC_TRNS,        KC_HOME,        KC_LEFT,            KC_DOWN,         KC_RGHT,           KC_END,           KC_F11,    RCTL_T(KC_F4),    RALT_T(KC_F5), KC_F6,           KC_NO,           KC_TRNS,
+        KC_TRNS,        KC_HOME,        KC_LEFT,            KC_DOWN,         KC_RGHT,           KC_END,           KC_F11,    RCTL_T(KC_F4),    RALT_T(KC_F5), RGUI_T(KC_F6),   KC_NO,           KC_TRNS,
         KC_TRNS,        KC_TRNS,        KC_TRNS,            KC_TRNS,         KC_TRNS,           KC_NO,            KC_F10,    KC_F1,            KC_F2,         KC_F3,           KC_NO,           KC_TRNS,
-                                        KC_LALT,            KC_TAB,          KC_LSFT,/*for arrow keys line select*/          KC_RSFT,          KC_NO,         KC_NO,
+                                        KC_TRNS,            KC_TRNS,         KC_LSFT,/*for arrow keys line select*/          KC_RSFT,          KC_TRNS,        KC_TRNS,
                                                                              KC_TRNS,           KC_TRNS,          KC_TRNS,   KC_TRNS
     ),
     [L_LPKY] = LAYOUT(
         KC_TRNS,        KC_NO,          QK_MOUSE_BUTTON_2,  KC_UP,           QK_MOUSE_BUTTON_1, KC_NO,            KC_F12,    KC_F7,            KC_F8,         KC_F9,           KC_NO,           KC_TRNS,
-        KC_TRNS,        KC_HOME,        KC_LEFT,            KC_DOWN,         KC_RGHT,           KC_END,           KC_F11,    RCTL_T(KC_F4),    RALT_T(KC_F5), KC_F6,           KC_NO,           KC_TRNS,
-        KC_TRNS,        KC_NO,          LCTL(KC_X),         LCTL(KC_C),      LCTL(KC_V),        KC_NO,            KC_F10,    KC_F1,            KC_F2,         KC_F3,           KC_NO,           KC_TRNS,
-                                        KC_LALT,            KC_TAB,          KC_BSPC,                                        KC_RSFT,          KC_NO,         KC_NO,
+        KC_TRNS,        KC_HOME,        KC_LEFT,            KC_DOWN,         KC_RGHT,           KC_END,           KC_F11,    RCTL_T(KC_F4),    RALT_T(KC_F5), RGUI_T(KC_F6),   KC_NO,           KC_TRNS,
+        KC_TRNS,        KC_NO,          LCTL(KC_X),         LCTL(KC_C),      LCTL(KC_V),        LCTL(KC_S),       KC_F10,    KC_F1,            KC_F2,         KC_F3,           KC_NO,           KC_TRNS,
+                                        KC_TRNS,            KC_TRNS,         KC_BSPC,                                        KC_RSFT,          KC_TRNS,        KC_TRNS,
                                                                              KC_TRNS,           KC_TRNS,          KC_TRNS,   KC_TRNS
     ),
-    [L_PKY] = LAYOUT(
-        KC_TRNS,        KC_NO,          KC_F7,              KC_F8,           KC_F9,             KC_F12,           KC_PPLS,   KC_7,             KC_8,          KC_9,            KC_PAST,         KC_TRNS,
-        KC_TRNS,        KC_NO,          KC_F4,              KC_F5,           KC_F6,             KC_F11,           KC_EQL,    RCTL_T(KC_4),     RALT_T(KC_5),  KC_6,            KC_0,            KC_TRNS,
-        KC_TRNS,        KC_NO,          KC_F1,              KC_F2,           KC_F3,             KC_F10,           KC_PMNS,   KC_1,             KC_2,          KC_3,            KC_PSLS,         KC_TRNS,
-                                        KC_TRNS,            KC_TRNS,         KC_LSFT,/*for nums shifted symbols*/            KC_RSFT,          KC_COMM,       KC_DOT,
+    [L_PKY] = LAYOUT( /*pressing most keys on the left side toggles off this nums layer again.*/
+        KC_TRNS,        TG(L_PKY),      TG(L_PKY),          TG(L_PKY),       TG(L_PKY),         TG(L_PKY),        KC_PPLS,   KC_7,             KC_8,          KC_9,            KC_PAST,         KC_TRNS,
+        KC_TRNS,        TG(L_PKY),      TG(L_PKY),          TG(L_PKY),       TG(L_PKY),         TG(L_PKY),        KC_EQL,    RCTL_T(KC_4),     RALT_T(KC_5),  RGUI_T(KC_6),    KC_0,            KC_TRNS,
+        KC_TRNS,        TG(L_PKY),      TG(L_PKY),          TG(L_PKY),       TG(L_PKY),         TG(L_PKY),        KC_PMNS,   KC_1,             KC_2,          KC_3,            KC_PSLS,         KC_TRNS,
+                                        KC_TRNS,            KC_TRNS,         KC_BSPC,                                        KC_SPC,           KC_COMM,       KC_DOT,
                                                                              KC_TRNS,           KC_TRNS,          KC_TRNS,   KC_TRNS
     ),
     [R_RNG] = LAYOUT( /* for slashes*/
         KC_TRNS,        KC_TRNS,        KC_TRNS,            KC_TRNS,         KC_TRNS,           KC_TRNS,          KC_TRNS,   KC_TRNS,          KC_TRNS,       KC_TRNS,         KC_TRNS,         KC_TRNS,
         KC_TRNS,        KC_TRNS,        KC_BSLS,            KC_SLSH,         KC_MINS,           KC_TRNS,          KC_TRNS,   KC_TRNS,          KC_TRNS,       KC_TRNS,         KC_TRNS,         KC_TRNS,
         KC_TRNS,        KC_TRNS,        KC_TRNS,            KC_TRNS,         KC_TRNS,           KC_TRNS,          KC_TRNS,   KC_TRNS,          KC_TRNS,       KC_TRNS,         KC_TRNS,         KC_TRNS,
-                                        KC_TRNS,            KC_TRNS,         KC_LSFT,                                        KC_RSFT,          KC_TRNS,       KC_TRNS,
+                                        KC_TRNS,            KC_TRNS,         KC_LSFT,                                        KC_RSFT,          KC_TRNS,        KC_TRNS,
                                                                              KC_TRNS,           KC_TRNS,          KC_TRNS,   KC_TRNS
     )
 };
@@ -135,7 +135,23 @@ const key_override_t *key_overrides[] = {
 /////////////////////////////////////////////////////
 
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
-    return keycode == LT(R_PKY, KC_O) ? 250 : TAPPING_TERM;
+    switch (keycode) {
+        case OSL(L_PKY):
+            return 500;
+        case LT(R_PKY, KC_O):
+            return 250;
+        default:
+            return TAPPING_TERM;
+    }
+}
+
+uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case OSL(L_PKY):
+            return 500;
+        default:
+            return QUICK_TAP_TERM;
+    }
 }
 
 // return true when you don't want chordal hold to interfere (and let permissive hold / hold on other key press do its thing).
@@ -150,7 +166,8 @@ bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t* tap_hold_record,
             // Note that we don't use LCTL(KC_X), etc as the other keycode because the layer isn't yet activated when testing for chordal hold.
             if (other_keycode == KC_X ||
                 other_keycode == KC_C ||
-                other_keycode == KC_V) {
+                other_keycode == KC_V ||
+                other_keycode == KC_B) /*left-hand ctl+s */ {
                 return true;
             }
             break;
@@ -180,8 +197,11 @@ uint16_t get_combo_term(uint16_t combo_index, combo_t *combo) {
     switch (combo_index) {
         case TAB:
         case ENTER:
+        case ENTER_CPY:
             return 20;
         case QUOTES:
+        case DASH:
+        case DASH_CPY:
             return 30;
         default:
             return COMBO_TERM;
@@ -189,9 +209,12 @@ uint16_t get_combo_term(uint16_t combo_index, combo_t *combo) {
 }
 
 bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode, keyrecord_t *record) {
-  // Enable Enter, apostrophe, and backtick combos during regular typing.
+  // Enable Enter, dash, apostrophe, and backtick combos during regular typing.
     if (combo_index == ENTER ||
+        combo_index == ENTER_CPY ||
         combo_index == QUOTES ||
+        combo_index == DASH ||
+        combo_index == DASH_CPY ||
         combo_index == BACK_TICK) {
         return true;
     }

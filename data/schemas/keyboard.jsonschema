@@ -1046,6 +1046,7 @@
                 "ignore_mod_tap_interrupt": {"type": "boolean"},
                 "permissive_hold": {"type": "boolean"},
                 "permissive_hold_per_key": {"type": "boolean"},
+                "quick_tap_term_per_key": {"type": "boolean"},
                 "retro": {"type": "boolean"},
                 "retro_per_key": {"type": "boolean"},
                 "speculative_hold": {"type": "boolean"},
