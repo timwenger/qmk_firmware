@@ -19,6 +19,7 @@
         "tap_toggle": 2
     },
     "features": {
+        "autocorrect": true,
         "bootmagic": true,
         "combo": true,
         "command": false,

@@ -63,6 +63,24 @@ Then simply drag and drop the following file onto the explorer window of the dev
 path\to\repo\qmk_firmware\redcedar_default.uf2
 ```
 
+## Autocorrect
+
+Corrects whole-word typos from
+[autocorrect_dictionary.txt](./keymaps/default/autocorrect_dictionary.txt).
+Corrections happen when a word ends with a space or punctuation, not inside
+longer words.
+
+Disabling autocorrect might be necessary at some point:
+On the base layer, press the **B + D + G** combo (left hand, most right row) to toggle autocorrect.
+QMK defaults autocorrect to on; toggle choice is saved across reboots and flashing.
+
+After editing the dictionary, regenerate its data before compiling:
+
+```bash
+qmk generate-autocorrect-data keyboards/redcedar/keymaps/default/autocorrect_dictionary.txt -kb redcedar -km default
+qmk compile -kb redcedar -km default
+```
+
 ## How to get into bootloader mode
 
 While debugging and you have access to the processors (2 ways):

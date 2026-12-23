@@ -1,0 +1,19 @@
+# Whole-word corrections based on the December 2026 typing captures.
+:ahve:      -> have
+:beyong:    -> beyond
+:desing:    -> design
+:emial:     -> email
+:firmwas:	-> firmware
+:importand: -> important
+:instaed:	-> instead
+:intersted: -> interested
+:nede:	    -> need
+:oaky:	    -> okay
+:othre:     -> other
+:outup:	    -> output
+:partila:   -> partial
+:poeplo:	-> people
+:retunr:    -> return
+:sentecen:  -> sentence
+:sesseion:	-> session
+:taht:      -> that
