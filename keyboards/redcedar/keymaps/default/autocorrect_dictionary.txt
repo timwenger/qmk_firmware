@@ -12,6 +12,7 @@
 :othre:     -> other
 :outup:	    -> output
 :partila:   -> partial
+:plaese:    -> please
 :poeplo:	-> people
 :retunr:    -> return
 :sentecen:  -> sentence

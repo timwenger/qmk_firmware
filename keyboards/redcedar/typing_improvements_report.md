@@ -8,6 +8,9 @@ The analysis itself changed no firmware behavior, combo declaration order, or
 feature settings. Autocorrect and word macros below were recommendations at
 the time of analysis.
 
+The [Leader phrase follow-up](#implementation-follow-up-leader-phrases-2026-12-23)
+records the later user-selected macros separately from those original recommendations.
+
 ## Summary
 
 - 39,977 six-key USB reports; 19,221 reported non-modifier key-down transitions.
@@ -309,3 +312,33 @@ contents, IME behavior, host remapping, or host-generated repeats. A US host
 layout and initially inactive Caps Lock are assumed. These limitations prevent
 an exact final-document reconstruction or a trustworthy overall typing-error
 rate. No words or private log contents were sent to an external analysis service.
+
+## Implementation follow-up: Leader phrases (2026-12-23)
+
+Following a separate phrase review, the user selected these five macros.
+They are implemented additions, not measured improvements or a frequency
+ranking from the original keystroke captures. The original `please`, `command`,
+and `delete` macro recommendations remain unimplemented.
+
+Press and release the unused right-thumb button, now `QK_LEAD`, then type:
+
+| Sequence after Leader | Exact output |
+| --- | --- |
+| `t y` | `Thanks so much` |
+| `l l` | `It looks like` |
+| `l m` | `Let me know` |
+| `j c` | `just checking` |
+| `l g` | `Looks good to me` |
+
+Capitalization is as shown. No trailing space, punctuation, or Enter is added.
+The first letter has no deadline, allowing time to reposition after pressing
+the awkward button. Subsequent letters must arrive within 200 ms of each
+other. After the last letter, pause for just over 200 ms for the phrase to
+be emitted. Escape cancels immediately; unmatched or incomplete sequences
+are consumed without output. Use the base layer for these letter sequences.
+
+Leader uses normal tap-key extraction, so the existing Ctrl/T mod-tap can
+provide `t` without changing the home-row layout. Configuration stays in
+[keyboard.json](./keyboard.json), including the newly mapped
+`leader_key.no_timeout` setting; the empty keymap configuration header is unchanged.
+Raw messages and private source material are not included in this repository.

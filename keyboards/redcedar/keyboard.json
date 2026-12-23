@@ -18,6 +18,11 @@
     "oneshot": {
         "tap_toggle": 2
     },
+    "leader_key": {
+        "no_timeout": true,
+        "timing": true,
+        "timeout": 200
+    },
     "features": {
         "autocorrect": true,
         "bootmagic": true,
@@ -26,6 +31,7 @@
         "console": true,
         "extrakey": true,
         "key_override_enable": true,
+        "leader": true,
         "mousekey": true,
         "nkro": true
     },

@@ -21,6 +21,7 @@ snapshot from before the later combo simplification and autocorrect changes.
 | Combo windows | Successful Enter chords were at most 9 ms apart; an ordinary I/E roll in "review" was 31 ms apart. | Set Enter and Tab to 20 ms, apostrophe to 30 ms, and left other combos at 40 ms. Tab remains subject to typing-time suppression. |
 | Reduced combos | Across the five captures, Print Screen had no attributable activations and the left/right Windows combos had one each. Close Window had none and Task Manager had one; capture counts include tests and are not overall usage rates. | Removed the Print Screen and Windows-key combos. Shortened Close Window from Q+W+F+P to W+F+P and Task Manager from Z+X+C+V to X+C+V. Dedicated screenshot and GUI mod-tap keys remain available. |
 | Autocorrect | Repeated `othre -> other` repairs, plus individual typos such as `taht`, `desing`, `intersted`, and `retunr`. Partial-word repairs and wording changes were not treated as proven full-word errors. | Enabled native autocorrect through JSON with an expanded 18-entry whole-word dictionary and generated data header. B+D+G toggles it on the base layer; the default is on and the toggle choice persists across reboots. |
+| Leader phrases | A later phrase review informed user-selected text shortcuts. The unused right-thumb button is awkward for fluid typing but suitable for intentional, occasional commands. No speed improvement has been measured. | Enabled Leader on that button with five two-letter phrase sequences, no initial timeout, and 200 ms per-key timing. See the [implemented phrase table](./typing_improvements_report.md#implementation-follow-up-leader-phrases-2026-12-23). |
 
 Related cleanup: disabled unused dynamic tapping-term adjustment and removed its
 increase, decrease, and print combos. O now uses a fixed 250 ms threshold.
@@ -51,7 +52,9 @@ The report also covers the Dec 22-23 captures. Different firmware versions,
 capture lengths, and testing bursts prevent a controlled before/after comparison.
 The autocorrect dictionary and simplified combos need fresh real-work captures
 to assess false corrections, accidental chords, and actual usability gains.
-Word macros remain recommendations; no auto-formatting or stenography was added.
+The original `please`/`command`/`delete` word macros remain recommendations;
+the later user-selected Leader phrases are implemented. Their usefulness and
+timing still need real-work evaluation. No auto-formatting or stenography was added.
 
 Supporting logging improvements added firmware timestamps, physical input events
 before buffering, USB output reports, tap/hold traces, and a readable decoder.

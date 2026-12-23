@@ -29,7 +29,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * +------+------+------+------+------+------+                             +------+------+------+------+------+------+
      *               | syms | nums |  bpc |                                           |sh/spc|bslsh |fslsh |
      *               +------+-------------+------+                             +------+------+------+------+
-     *                             | Lock | nums |                             |prtScn| calc |
+     *                             | Lock |prtscn|                             |leader| calc |
      *                             +------+------+                             +------+------+
 
      */
@@ -38,7 +38,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         OSM(MOD_LSFT), KC_A,            LGUI_T(KC_R),       LALT_T(KC_S),    LCTL_T(KC_T),      KC_D,             KC_H,      RCTL_T(KC_N),    RALT_T(KC_E),   RGUI_T(KC_I),    LT(R_PKY, KC_O), OSM(MOD_RSFT),
         KC_MPLY,      LT(L_LPKY, KC_Z), KC_X,               KC_C,            KC_V,              KC_B,             KC_K,      KC_M,            KC_COMM,        KC_DOT,          KC_QUES,         KC_AUDIO_VOL_DOWN,
                                         OSL(L_SYM),         OSL(L_PKY),      KC_BSPC,                                        KC_SPC,          KC_BACKSLASH,   KC_SLASH,
-                                                                             LWIN(KC_L),        LWIN(LSFT(KC_S)), KC_NO,     KC_CALC
+                                                                             LWIN(KC_L),        LWIN(LSFT(KC_S)), QK_LEAD,   KC_CALC
     ),
     [LH] = LAYOUT( /*pressing any key on the right side toggles this left-hand only layer off again.*/
         KC_TRNS,        KC_PAST,        KC_7,               KC_8,            KC_9,              KC_PPLS,          TG(LH),    TG(LH),          TG(LH),         TG(LH),          TG(LH),          TG(LH),
@@ -83,6 +83,24 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                                                              KC_TRNS,           KC_TRNS,          KC_TRNS,   KC_TRNS
     )
 };
+
+bool leader_add_user(uint16_t keycode) {
+    return keycode == KC_ESC;
+}
+
+void leader_end_user(void) {
+    if (leader_sequence_two_keys(KC_T, KC_Y)) {
+        SEND_STRING("Thank you so much!");
+    } else if (leader_sequence_two_keys(KC_L, KC_L)) {
+        SEND_STRING("It looks like");
+    } else if (leader_sequence_two_keys(KC_L, KC_M)) {
+        SEND_STRING("Let me know");
+    } else if (leader_sequence_two_keys(KC_J, KC_C)) {
+        SEND_STRING("just checking");
+    } else if (leader_sequence_two_keys(KC_L, KC_G)) {
+        SEND_STRING("Looks good to me");
+    }
+}
 
 #ifdef CONSOLE_ENABLE
 // Add keyboard uptime to the debug_keyboard output
