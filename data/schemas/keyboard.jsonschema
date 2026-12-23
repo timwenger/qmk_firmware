@@ -520,6 +520,7 @@
         "leader_key": {
             "type": "object",
             "properties": {
+                "no_timeout": {"type": "boolean"},
                 "timing": {"type": "boolean"},
                 "strict_processing": {"type": "boolean"},
                 "timeout": {"$ref": "./definitions.jsonschema#/unsigned_int"}
