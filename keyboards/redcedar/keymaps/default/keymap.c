@@ -38,7 +38,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         OSM(MOD_LSFT), KC_A,            LGUI_T(KC_R),       LALT_T(KC_S),    LCTL_T(KC_T),      KC_D,             KC_H,      RCTL_T(KC_N),    RALT_T(KC_E),   RGUI_T(KC_I),    LT(R_PKY, KC_O), OSM(MOD_RSFT),
         KC_MPLY,      LT(L_LPKY, KC_Z), KC_X,               KC_C,            KC_V,              KC_B,             KC_K,      KC_M,            KC_COMM,        KC_DOT,          KC_QUES,         KC_AUDIO_VOL_DOWN,
                                         OSL(L_SYM),         OSL(L_PKY),      KC_BSPC,                                        KC_SPC,          KC_BACKSLASH,   KC_SLASH,
-                                                                             LWIN(KC_L),        OSL(L_PKY),      LWIN(LSFT(KC_S)), KC_CALC
+                                                                             LWIN(KC_L),        LWIN(LSFT(KC_S)), KC_NO,     KC_CALC
     ),
     [LH] = LAYOUT( /*pressing any key on the right side toggles this left-hand only layer off again.*/
         KC_TRNS,        KC_PAST,        KC_7,               KC_8,            KC_9,              KC_PPLS,          TG(LH),    TG(LH),          TG(LH),         TG(LH),          TG(LH),          TG(LH),
