@@ -42,7 +42,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
     [LH] = LAYOUT( /*pressing any key on the right side toggles this left-hand only layer off again.*/
         KC_TRNS,        KC_PAST,        KC_7,               KC_8,            KC_9,              KC_PPLS,          TG(LH),    TG(LH),          TG(LH),         TG(LH),          TG(LH),          TG(LH),
-        KC_TRNS,       LT(L_PKY, KC_0), LGUI_T(KC_4),       LALT_T(KC_5),    LCTL_T(KC_6),      KC_EQL,           TG(LH),    TG(LH),          TG(LH),         TG(LH),          TG(LH),          TG(LH),
+        KC_TRNS,        KC_0,           LGUI_T(KC_4),       LALT_T(KC_5),    LCTL_T(KC_6),      KC_EQL,           TG(LH),    TG(LH),          TG(LH),         TG(LH),          TG(LH),          TG(LH),
         KC_TRNS,    LT(L_LPKY,KC_PSLS), KC_1,               KC_2,            KC_3,              KC_PMNS,          TG(LH),    TG(LH),          TG(LH),         TG(LH),          TG(LH),          TG(LH),
                                         KC_COMM,            KC_DOT,          KC_BSPC,                                        TG(LH),          TG(LH),         TG(LH),
                                                                              KC_TRNS,           KC_TRNS,          TG(LH),    TG(LH)
@@ -206,6 +206,8 @@ bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t* tap_hold_record,
                 return true;
             }
             break;
+        case LT(L_LPKY, KC_PSLS): // fast access to navigation keys from left hand mode
+            return true;
     }
     // Otherwise defer to the opposite hands rule.
     return get_chordal_hold_default(tap_hold_record, other_record);
@@ -217,7 +219,8 @@ bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t* tap_hold_record,
 bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
     return keycode == LT(L_LPKY, KC_Z) ||
            keycode == RCTL_T(KC_N) || // for fast access to ctrl + z,x,c,v,s
-           keycode == RCTL_T(KC_F4); // for fast access to ctrl + navigation
+           keycode == RCTL_T(KC_F4) || // for fast access to ctrl + navigation
+           keycode == LT(L_LPKY, KC_PSLS); // for fast access to navigation keys from left hand mode
 }
 
 uint16_t get_combo_term(uint16_t combo_index, combo_t *combo) {
